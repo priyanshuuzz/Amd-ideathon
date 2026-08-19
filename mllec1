@@ -1,0 +1,205 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "toc_visible": true,
+      "authorship_tag": "ABX9TyMQuPeqdrpXST/vjEbXC//s",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/priyanshuuzz/Amd-ideathon/blob/main/mllec1\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "metadata": {
+        "id": "EoItBJQ_JRSl"
+      },
+      "outputs": [],
+      "source": [
+        "import pandas as pd"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Load dataset\n",
+        "df = pd.read_excel(\"/data_with_nulls.xlsx\")"
+      ],
+      "metadata": {
+        "id": "0RuTrfZdKVyq"
+      },
+      "execution_count": 8,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Check total missing values per column\n",
+        "print(\"Missing values per column:\")\n",
+        "print(df.isnull().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "j_-cK08XJnR9",
+        "outputId": "d97b3c26-c0a4-415d-8b6e-6632c7431d95"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Missing values per column:\n",
+            "Name                0\n",
+            "Age                 2\n",
+            "Gender              0\n",
+            "City                0\n",
+            "Monthly_Income      2\n",
+            "Height_cm           0\n",
+            "Weight_kg           0\n",
+            "Has_Diabetes        2\n",
+            "Monthly_Savings    11\n",
+            "dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Check if any cell is missing (True/False)\n",
+        "print(\"\\nAny missing values in dataset?:\", df.isnull().values.any())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Y8Rax8_wJtYZ",
+        "outputId": "b45517eb-1eb6-402a-c590-8da5567453f9"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "Any missing values in dataset?: True\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Count total missing cells\n",
+        "print(\"\\nTotal missing values in dataset:\", df.isnull().sum().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dsQgNtelJvnA",
+        "outputId": "db600479-7487-4d16-ba6d-6f9465e6b882"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "Total missing values in dataset: 17\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Show rows with missing values\n",
+        "print(\"\\nRows with missing values:\")\n",
+        "print(df[df.isnull().any(axis=1)])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "K3e9H2JEJzbE",
+        "outputId": "af100c41-6ed2-4d9e-c792-8b05f2b7bbb4"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "Rows with missing values:\n",
+            "                Name   Age  Gender       City  Monthly_Income  Height_cm  \\\n",
+            "1        Priya Yadav   NaN  Female   Gurugram         32000.0        158   \n",
+            "2         Amit Singh  35.0    Male      Hisar             NaN        178   \n",
+            "3        Neha Sharma  31.0  Female    Panipat         48000.0        165   \n",
+            "4       Vikram Malik  42.0    Male     Rohtak         75000.0        180   \n",
+            "5         Suman Rani  27.0  Female  Faridabad             NaN        160   \n",
+            "6       Deepak Hooda  29.0    Male     Karnal         52000.0        175   \n",
+            "7     Kavita Beniwal  33.0  Female    Sonipat         41000.0        162   \n",
+            "8       Rajesh Yadav  38.0    Male   Gurugram         68000.0        182   \n",
+            "9   Anjali Chaudhary  26.0  Female      Hisar         35000.0        155   \n",
+            "10    Surender Kumar   NaN    Male     Ambala         55000.0        170   \n",
+            "11        Rekha Rani  30.0  Female       Jind         40000.0        159   \n",
+            "12     Manish Dahiya  32.0    Male  Faridabad         60000.0        179   \n",
+            "13     Poonam Kumari  23.0  Female     Rohtak         28000.0        157   \n",
+            "14     Sandeep Bhati  39.0    Male   Gurugram         72000.0        181   \n",
+            "\n",
+            "    Weight_kg Has_Diabetes  Monthly_Savings  \n",
+            "1          52           No           8000.0  \n",
+            "2          82          Yes              NaN  \n",
+            "3          58           No              NaN  \n",
+            "4          90          NaN           9800.0  \n",
+            "5          55           No              NaN  \n",
+            "6          76           No              NaN  \n",
+            "7          60           No              NaN  \n",
+            "8          88          Yes              NaN  \n",
+            "9          50          NaN              NaN  \n",
+            "10         78           No           5000.0  \n",
+            "11         54           No              NaN  \n",
+            "12         85           No              NaN  \n",
+            "13         49           No              NaN  \n",
+            "14         92          Yes              NaN  \n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "code is completed\n"
+      ],
+      "metadata": {
+        "id": "51sMlB8ENPCe"
+      }
+    }
+  ]
+}
